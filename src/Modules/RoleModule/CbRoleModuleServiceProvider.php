@@ -1,5 +1,6 @@
 <?php namespace Crocodic\CrudBooster\Modules\LogModule;
 
+use Crocodic\CrudBooster\Modules\RoleModule\CbRoleModuleRegistry;
 use Illuminate\Support\ServiceProvider;
 
 class CbRoleModuleServiceProvider extends ServiceProvider
@@ -16,6 +17,7 @@ class CbRoleModuleServiceProvider extends ServiceProvider
         $this->loadViewsFrom(__DIR__ . '/Views', 'CbLogModule');
         $this->loadMigrationsFrom(__DIR__ . '/Database/Migrations');
         $this->loadRoutesFrom(__DIR__ . '/role_module_routes.php');
+        app("CbModuleRegistry")->registerModule(CbRoleModuleRegistry::class);
     }
 
     /**
